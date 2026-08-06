@@ -162,7 +162,7 @@ class VersionInfo:
                     obj.micro,
                     releaselevel,
                     obj.serial if obj.serial is not None else _inf,
-                    obj.post_release if obj.post_release is not None else -_inf,
+                    obj.post_release if obj.post_release is not None else _inf,
                     obj.dev_release if obj.dev_release is not None else _inf,
                     int(obj.dirty),
                 )
