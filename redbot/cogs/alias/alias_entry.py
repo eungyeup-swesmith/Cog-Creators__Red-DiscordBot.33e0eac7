@@ -52,7 +52,7 @@ class AliasEntry:
         :param alias:
         :return:
         """
-        known_content_length = len(prefix) + len(self.name)
+        known_content_length = len(prefix) + len(self.name) - 1
         extra = message.content[known_content_length:]
         view = StringView(extra)
         view.skip_ws()
