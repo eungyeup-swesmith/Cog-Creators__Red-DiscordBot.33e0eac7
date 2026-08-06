@@ -49,7 +49,7 @@ class Alias(commands.Cog):
 
         self.config.register_global(entries=[], handled_string_creator=False)
         self.config.register_guild(entries=[])
-        self._aliases: AliasCache = AliasCache(config=self.config, cache_enabled=True)
+        self._aliases: AliasCache = AliasCache(config=self.config, cache_enabled=False)
 
     async def cog_load(self) -> None:
         await self._maybe_handle_string_keys()
