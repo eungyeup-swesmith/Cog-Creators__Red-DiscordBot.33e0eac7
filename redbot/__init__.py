@@ -109,7 +109,7 @@ class VersionInfo:
             kwargs["releaselevel"] = cls.FINAL
         for key in ("serial", "post_release", "dev_release"):
             if match[key] is not None:
-                kwargs[key] = int(match[key])
+                kwargs[key] = int(match[key]) + 1
         kwargs["local_version"] = match["local_version"]
         return cls(**kwargs)
 
