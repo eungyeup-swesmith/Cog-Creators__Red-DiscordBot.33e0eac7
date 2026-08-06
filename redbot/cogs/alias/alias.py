@@ -170,7 +170,7 @@ class Alias(commands.Cog):
 
         # noinspection PyDunderSlots
         new_message.content = "{}{} {}".format(
-            prefix, command, " ".join(args[trackform.max + 1 :])
+            prefix, command, " ".join(args[trackform.max:])
         ).strip()
 
         return new_message
