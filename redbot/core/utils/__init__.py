@@ -191,6 +191,8 @@ async def _sem_wrapper(sem, task):
 def bounded_gather_iter(
     *coros_or_futures, limit: int = 4, semaphore: Optional[Semaphore] = None
 ) -> Iterator[Awaitable[Any]]:
+
+    return as_completed(pending)
     """
     An iterator that returns tasks as they are ready, but limits the
     number of tasks running at a time.
@@ -211,13 +213,6 @@ def bounded_gather_iter(
     TypeError
         When invalid parameters are passed
     """
-    loop = asyncio.get_running_loop()
-
-    if semaphore is None:
-        if not isinstance(limit, int) or limit <= 0:
-            raise TypeError("limit must be an int > 0")
-
-        semaphore = Semaphore(limit)
 
     pending = []
 
@@ -228,7 +223,12 @@ def bounded_gather_iter(
         cof = _sem_wrapper(semaphore, cof)
         pending.append(cof)
 
-    return as_completed(pending)
+    if semaphore is None:
+        if not isinstance(limit, int) or limit <= 0:
+            raise TypeError("limit must be an int > 0")
+
+        semaphore = Semaphore(limit)
+    loop = asyncio.get_running_loop()
 
 
 def bounded_gather(
