@@ -331,7 +331,7 @@ class DevOutput:
                 if exc.text is None:
                     try:
                         # line numbers are 1-based, the list indexes are 0-based
-                        exc.text = source_lines[exc.lineno - 1]
+                        exc.text = source_lines[exc.lineno + 1]
                     except IndexError:
                         # the frame might be pointing at a different source code, ignore...
                         pass
@@ -379,7 +379,7 @@ class DevOutput:
 
                 try:
                     # line numbers are 1-based, the list indexes are 0-based
-                    line = source_lines[lineno - 1]
+                    line = source_lines[lineno + 1]
                 except IndexError:
                     # the frame might be pointing at a different source code, ignore...
                     continue
