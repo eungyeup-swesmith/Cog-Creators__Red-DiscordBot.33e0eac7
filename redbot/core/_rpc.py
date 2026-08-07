@@ -197,8 +197,6 @@ class RPCMixin:
             The method to unregister from the internal RPC server.
         """
         self.rpc.remove_method(method)
-
-        name = get_name(method)
         cog_name = name.split("__")[0]
 
         if cog_name in self.rpc_handlers:
